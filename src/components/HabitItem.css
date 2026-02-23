@@ -1,0 +1,266 @@
+/* ==================== Habit Item ==================== */
+.habit-item {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition-base);
+  animation: slideUp var(--transition-slow) both;
+}
+
+.habit-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--habit-color);
+}
+
+.habit-item.completed {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 197, 94, 0.1),
+    rgba(34, 197, 94, 0.05)
+  );
+  border-color: var(--success);
+}
+
+.habit-item.deleting {
+  animation: shake 0.3s, fadeOut 0.3s 0.3s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* ==================== Color Accent ==================== */
+.habit-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--habit-color);
+}
+
+/* ==================== Habit Content ==================== */
+.habit-content {
+  padding: var(--spacing-lg);
+  padding-left: calc(var(--spacing-lg) + 4px);
+}
+
+/* ==================== Habit Header ==================== */
+.habit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.habit-category {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.category-icon {
+  font-size: 0.875rem;
+}
+
+/* ==================== Habit Menu ==================== */
+.habit-menu-container {
+  position: relative;
+}
+
+.habit-menu-btn {
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.habit-item:hover .habit-menu-btn {
+  opacity: 1;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.habit-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  min-width: 140px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  animation: scaleIn var(--transition-fast);
+}
+
+.habit-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.habit-dropdown button:hover {
+  background: var(--bg-tertiary);
+}
+
+.habit-dropdown button.danger {
+  color: var(--danger);
+}
+
+.habit-dropdown button.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ==================== Habit Body ==================== */
+.habit-body {
+  margin-bottom: var(--spacing-md);
+}
+
+.habit-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-primary);
+}
+
+.habit-description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-sm);
+}
+
+.habit-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ==================== Habit Stats ==================== */
+.habit-stats {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.stat-icon {
+  color: var(--text-muted);
+}
+
+.stat-icon.fire {
+  color: var(--warning);
+}
+
+/* ==================== Habit Footer ==================== */
+.habit-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.habit-frequency {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==================== Complete Button ==================== */
+.complete-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all var(--transition-base);
+}
+
+.complete-btn:hover {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.complete-btn.completed {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.check-circle {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transition: all var(--transition-base);
+}
+
+.complete-btn.completed .check-circle {
+  background: white;
+  color: var(--success);
+  animation: pulse 0.3s;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 480px) {
+  .habit-stats {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .habit-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .complete-btn {
+    justify-content: center;
+  }
+  
+  .habit-menu-btn {
+    opacity: 1;
+  }
+}

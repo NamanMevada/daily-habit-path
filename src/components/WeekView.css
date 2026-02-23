@@ -1,0 +1,193 @@
+/* ==================== Week View ==================== */
+.week-view {
+  animation: fadeIn var(--transition-slow);
+}
+
+.week-view-empty {
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--text-secondary);
+}
+
+.week-view-table-wrapper {
+  overflow-x: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ==================== Table ==================== */
+.week-view-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.week-view-table th,
+.week-view-table td {
+  padding: var(--spacing-md);
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.week-view-table th {
+  background: var(--bg-tertiary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== Headers ==================== */
+.habit-name-header {
+  text-align: left !important;
+  min-width: 200px;
+}
+
+.day-header {
+  width: 80px;
+}
+
+.day-header.today {
+  background: var(--primary);
+  color: white;
+}
+
+.day-name {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.day-number {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ==================== Cells ==================== */
+.habit-name-cell {
+  text-align: left !important;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.habit-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.habit-name-text {
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day-cell {
+  vertical-align: middle;
+}
+
+.day-cell.today {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+/* ==================== Day Check Button ==================== */
+.day-check {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: var(--bg-tertiary);
+  color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.day-check:hover:not(:disabled) {
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+
+.day-check:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.day-check.completed {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+.day-check.missed {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ==================== Legend ==================== */
+.week-view-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-xl);
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+}
+
+.legend-dot.completed {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.legend-dot.missed {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: var(--danger);
+}
+
+.legend-dot.pending {
+  background: var(--bg-tertiary);
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 768px) {
+  .week-view-table th,
+  .week-view-table td {
+    padding: var(--spacing-sm);
+  }
+  
+  .day-check {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .habit-name-header {
+    min-width: 150px;
+  }
+  
+  .day-header {
+    width: 60px;
+  }
+}
